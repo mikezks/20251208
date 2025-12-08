@@ -244,6 +244,42 @@
           }
         }
       }
+    },
+    "federation": {
+      "projectType": "library",
+      "root": "libs/shared/federation",
+      "sourceRoot": "libs/shared/federation/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "libs/shared/federation/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "libs/shared/federation/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "libs/shared/federation/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/shared/federation/**/*.ts",
+              "libs/shared/federation/**/*.html"
+            ],
+            "eslintConfig": "libs/shared/federation/eslint.config.js"
+          }
+        }
+      }
     }
   }
 }
