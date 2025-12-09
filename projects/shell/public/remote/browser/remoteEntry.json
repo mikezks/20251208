@@ -1,0 +1,147 @@
+{
+  "name": "remote",
+  "shared": [
+    {
+      "packageName": "@angular/common",
+      "outFileName": "_angular_common.UhwcGCnOF4.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "@angular/common/http",
+      "outFileName": "_angular_common_http.bSMBoiNImX.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "@angular/core",
+      "outFileName": "_angular_core.T6tKNQNebm.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "@angular/core/primitives/di",
+      "outFileName": "_angular_core_primitives_di.r3dcHQlx_G.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "@angular/core/primitives/signals",
+      "outFileName": "_angular_core_primitives_signals.lQaqxOiqwS.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "@angular/platform-browser",
+      "outFileName": "_angular_platform_browser.03qorYOtMT.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "@angular/router",
+      "outFileName": "_angular_router.zvVmx8CqjE.js",
+      "requiredVersion": "20.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.3.0"
+    },
+    {
+      "packageName": "ng-qrcode",
+      "outFileName": "ng_qrcode.ZzpQuTqciM.js",
+      "requiredVersion": "^20.0.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "20.0.1"
+    },
+    {
+      "packageName": "rxjs",
+      "outFileName": "rxjs.Gevtnbb9mZ.js",
+      "requiredVersion": "~7.8.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "7.8.2"
+    },
+    {
+      "packageName": "rxjs/operators",
+      "outFileName": "rxjs_operators.h_cT18rDT9.js",
+      "requiredVersion": "~7.8.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "7.8.2"
+    },
+    {
+      "packageName": "tslib",
+      "outFileName": "tslib.2ajw1sSaRV.js",
+      "requiredVersion": "^2.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "2.8.1"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "@nf-internal/chunk-TKMKNFS6",
+      "outFileName": "chunk-TKMKNFS6.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "@nf-internal/chunk-33SRJJMH",
+      "outFileName": "chunk-33SRJJMH.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "@nf-internal/chunk-ACJKCDG4",
+      "outFileName": "chunk-ACJKCDG4.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "@nf-internal/chunk-VXB7DLWE",
+      "outFileName": "chunk-VXB7DLWE.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "@nf-internal/chunk-EQDQRRRY",
+      "outFileName": "chunk-EQDQRRRY.js"
+    },
+    {
+      "packageName": "@demo/shared/core",
+      "outFileName": "_demo_shared_core-O2YUKG5A.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": ""
+    }
+  ],
+  "exposes": [
+    {
+      "key": "./qr-de-mo",
+      "outFileName": "qr-de-mo-KE3OJTEC.js"
+    }
+  ]
+}
