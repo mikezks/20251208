@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Flight } from '@flight-demo/domain/booking-api-boarding';
-import { FlightService } from '../../logic-flight/data-access/flight.service';
 import { FlightFilter } from '../../logic-flight/model/flight-filter';
+import { BookingStore } from '../../logic-flight/state/booking.store';
 import { FlightCardComponent } from '../../ui-flight/flight-card/flight-card.component';
 import { FlightFilterComponent } from '../../ui-flight/flight-filter/flight-filter.component';
 
@@ -19,31 +19,20 @@ import { FlightFilterComponent } from '../../ui-flight/flight-filter/flight-filt
   templateUrl: './flight-search.component.html',
 })
 export class FlightSearchComponent {
-  private flightService = inject(FlightService);
+  private store = inject(BookingStore);
 
-  protected filter = {
-    from: 'Paris',
-    to: 'New York',
-    urgent: false
-  };
-  protected basket: Record<number, boolean> = {
-    3: true,
-    5: true
-  };
-  protected flights: Flight[] = [];
+  protected filter = this.store.filter;
+  protected basket = this.store.basket;
+  protected flights = this.store.flights;
 
   protected search(filter: FlightFilter): void {
-    this.filter = filter;
+    this.store.setFilter(filter);
 
     if (!this.filter.from || !this.filter.to) {
       return;
     }
 
-    this.flightService.find(
-      this.filter.from, this.filter.to, this.filter.urgent
-    ).subscribe(
-      flights => this.flights = flights
-    );
+    this.store.loadFlights(this.store.filter());
   }
 
   protected delay(flight: Flight): void {
@@ -57,12 +46,14 @@ export class FlightSearchComponent {
       delayed: true
     };
 
-    this.flights = this.flights.map(
-      flight => flight.id === newFlight.id ? newFlight : flight
+    this.store.setFlights(
+      this.flights().map(
+        flight => flight.id === newFlight.id ? newFlight : flight
+      )
     );
   }
 
   protected reset(): void {
-    this.flights = [];
+    this.store.setFlights([]);
   }
 }
