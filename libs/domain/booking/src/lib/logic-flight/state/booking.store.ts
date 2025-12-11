@@ -7,7 +7,7 @@ import { FlightFilter } from '../model/flight-filter';
 import { pipe, switchMap } from 'rxjs';
 import { inject } from '@angular/core';
 import { FlightService } from '../data-access/flight.service';
-import { addMinutes } from '@flight-demo/shared/core';
+import { addMinutes, delegated } from '@flight-demo/shared/core';
 
 
 export interface BookingState {
@@ -45,7 +45,7 @@ export const BookingStore = signalStore(
   })),
   // DI Access
   withProps(() => ({
-    flightService: inject(FlightService),
+    _flightService: inject(FlightService),
   })),
   // Updaters
   withMethods(store => ({
@@ -68,10 +68,25 @@ export const BookingStore = signalStore(
       })
     }, flightConfig))
   })),
+  // Writable Facade
+  withMethods(store => ({
+    writableFilter: delegated(
+      store.filter,
+      store.setFilter
+    ),
+    createFlightWithDelayUpdater: (flight: Flight) => delegated(
+      () => flight,
+      () => store.delayFlight(flight.id)
+    ),
+    createBasketSelection: (flight: Flight) => delegated(
+      () => store.basket()[flight.id],
+      selected => store.updateBasket(flight.id, selected)
+    ),
+  })),
   // Side-Effects
   withMethods(store => ({
     loadFlights: rxMethod<FlightFilter>(pipe(
-      switchMap(filter => store.flightService.find(
+      switchMap(filter => store._flightService.find(
         filter.from, filter.to, filter.urgent
       ).pipe(
         tapResponse({
