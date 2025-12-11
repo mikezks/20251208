@@ -1,44 +1,77 @@
 import { tapResponse } from '@ngrx/operators';
-import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
+import { patchState, signalStore, type, withComputed, withHooks, withMethods, withProps, withState } from '@ngrx/signals';
+import { entityConfig, removeAllEntities, setAllEntities, updateEntity, withEntities } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Flight } from '../model/flight';
 import { FlightFilter } from '../model/flight-filter';
 import { pipe, switchMap } from 'rxjs';
 import { inject } from '@angular/core';
 import { FlightService } from '../data-access/flight.service';
+import { addMinutes } from '@flight-demo/shared/core';
+
+
+export interface BookingState {
+  filter: FlightFilter;
+  basket: Record<number, boolean>;
+}
+
+export const initialBookingState: BookingState = {
+  filter: {
+    from: 'Paris',
+    to: 'New York',
+    urgent: false
+  },
+  basket: {
+    3: true,
+    5: true,
+  },
+};
+
+export const flightConfig = entityConfig({
+  entity: type<Flight>(),
+  collection: 'flight',
+  selectId: flight => flight.id
+});
 
 
 export const BookingStore = signalStore(
   // DI Config
   { providedIn: 'root' },
   // State, Derived State
-  withState({
-    filter: {
-      from: 'Paris',
-      to: 'New York',
-      urgent: false
-    },
-    basket: {
-      3: true,
-      5: true,
-    } as Record<number, boolean>,
-    flights: [] as Flight[]
-  }),
+  withState(initialBookingState),
+  withEntities(flightConfig),
   withComputed(store => ({
-    delayedFlights: () => store.flights().filter(flight => flight.delayed),
+    delayedFlights: () => store.flightEntities().filter(flight => flight.delayed),
+  })),
+  // DI Access
+  withProps(() => ({
+    flightService: inject(FlightService),
   })),
   // Updaters
   withMethods(store => ({
     setFilter: (filter: FlightFilter) => patchState(store, { filter }),
-    setFlights: (flights: Flight[]) => patchState(store, { flights }),
+    setFlights: (flights: Flight[]) =>
+      patchState(store, setAllEntities(flights, flightConfig)),
+    resetFlights: () =>
+      patchState(store, removeAllEntities(flightConfig)),
+    updateBasket: (id: number, selected: boolean) => patchState(store, state => ({
+      basket: {
+        ...state.basket,
+        [id]: selected
+      }
+    })),
+    delayFlight: (id: number, addMin = 5) => patchState(store, updateEntity({
+      id,
+      changes: flight => ({
+        ...flight,
+        date: addMinutes(flight.date, addMin)
+      })
+    }, flightConfig))
   })),
   // Side-Effects
-  withMethods((
-    store,
-    flightService = inject(FlightService)
-  ) => ({
+  withMethods(store => ({
     loadFlights: rxMethod<FlightFilter>(pipe(
-      switchMap(filter => flightService.find(
+      switchMap(filter => store.flightService.find(
         filter.from, filter.to, filter.urgent
       ).pipe(
         tapResponse({
@@ -48,4 +81,7 @@ export const BookingStore = signalStore(
       ))
     ))
   })),
+  withHooks(store => ({
+    onInit: () => store.loadFlights(store.filter)
+  }))
 );
